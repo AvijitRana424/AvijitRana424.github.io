@@ -77,7 +77,7 @@ export interface LatelyItem {
 
 export interface SkillGroup {
   label: string;
-  icon: 'code' | 'server' | 'layout' | 'phone' | 'database' | 'zap' | 'cloud' | 'wrench' | 'shield' | 'brain';
+  icon: 'code' | 'server' | 'layout' | 'phone' | 'database' | 'zap' | 'cloud' | 'wrench' | 'shield' | 'brain' | 'ai';
   items: string[];
 }
 
@@ -91,10 +91,10 @@ export const profile = {
   taglines: ['I make backends fast & calm', 'Senior Software Engineer @ SalesCodeAI'],
   /** One-line pitch for the connect card and other tight spots. */
   pitch:
-    'Senior Software Engineer building event-driven Java / Spring Boot backends on Kafka, Redis and AWS, plus Flutter apps used by 500K+ people.',
+    'Senior Software Engineer building event-driven Java / Spring Boot backends on Kafka, Redis and AWS, LLM-powered products with Claude, and Flutter apps used by 500K+ people.',
   /** Short intro used in meta description and the connect card. */
   summary:
-    'Backend-focused Senior Software Engineer with 3+ years of experience architecting scalable Java / Spring Boot microservices and Kafka/Redis-driven event architectures on AWS, alongside cross-platform Flutter apps for Fortune 500 clients like Coca-Cola and ITC.',
+    'Backend-focused Senior Software Engineer with 3+ years building scalable, distributed Java, Spring Boot microservices and Kafka/Redis event-driven systems on AWS, LLM-powered products with Claude on AWS Bedrock, and Flutter apps for Fortune 500 clients like Coca-Cola and ITC. Strong in system design and SQL/NoSQL databases.',
   /** Photo for the polaroid. Put a square-ish image at public/images/avatar.jpg — until then a doodle is shown. */
   avatar: 'images/avatar.jpg',
   /** GitHub username for the contribution graph. Leave empty to show a sample graph. */
@@ -115,7 +115,9 @@ export const profile = {
       parts: [
         'Currently a Senior Software Engineer at ',
         { strong: 'SalesCodeAI', href: 'https://in.linkedin.com/company/salescodeai' },
-        ', owning system design for event-driven backend services.',
+        ', building event-driven backends and ',
+        { accent: 'LLM-powered products with Claude' },
+        ' on AWS Bedrock.',
       ],
     },
     {
@@ -165,10 +167,11 @@ export const profile = {
           start: 'Apr 2025',
           end: 'Present',
           bullets: [
+            'Built an AI Requirements Workshop that turns client workshop transcripts into verified Jira tickets via LLM requirement extraction (Claude on AWS Bedrock) and BA review; React, TypeScript, Node.js, MongoDB.',
+            'Designed the client sign-off and change-request (CR) workflow (role-based sign-off, CR stages, closure on Jira delivery) and a Development Tracker with dashboards synced live via the Jira REST API.',
             'Architected and led the migration to a Kafka-based event-driven microservices architecture, improving system throughput by 35% and enabling horizontal scalability across services.',
             'Redesigned the caching strategy with Redis and optimized database indexing, reducing average API latency by 40% for high-traffic order and inventory endpoints.',
-            'Owned system design and architecture reviews for new backend modules, applying SOLID principles and design patterns to improve maintainability and reduce production incidents.',
-            'Led code reviews and mentored junior engineers on Spring Boot, concurrency and multithreading, while driving CI/CD improvements on AWS that kept on-time delivery at 98%.',
+            'Led code reviews and mentored junior engineers on Spring Boot, concurrency and multithreading, while driving CI/CD improvements on AWS that maintained 98% on-time delivery.',
           ],
         },
         {
@@ -204,56 +207,58 @@ export const profile = {
   ],
 
   skills: [
-    { label: 'Languages', icon: 'code', items: ['Java', 'JavaScript', 'Dart'] },
+    { label: 'Languages', icon: 'code', items: ['Java', 'Python', 'JavaScript', 'TypeScript', 'Dart', 'SQL'] },
     {
       label: 'Backend',
       icon: 'server',
-      items: ['Spring Boot', 'Spring MVC', 'Spring Security', 'Hibernate', 'JPA', 'REST APIs', 'Microservices', 'Event-Driven Architecture'],
+      items: ['Spring Boot', 'Spring Security', 'Hibernate', 'JPA', 'Node.js', 'Express', 'REST APIs', 'Microservices', 'Event-Driven Architecture'],
     },
-    { label: 'Frontend', icon: 'layout', items: ['React.js', 'Next.js', 'HTML', 'CSS'] },
-    { label: 'Mobile', icon: 'phone', items: ['Flutter', 'Hive'] },
-    { label: 'Databases', icon: 'database', items: ['MySQL', 'PostgreSQL', 'MongoDB'] },
-    { label: 'Messaging & Caching', icon: 'zap', items: ['Kafka', 'Redis'] },
-    { label: 'Cloud', icon: 'cloud', items: ['AWS EC2', 'AWS S3', 'AWS RDS', 'AWS SNS', 'Firebase'] },
-    { label: 'DevOps', icon: 'wrench', items: ['Docker', 'CI/CD', 'Git', 'Maven', 'Gradle', 'CodeMagic'] },
-    { label: 'Security', icon: 'shield', items: ['JWT', 'OAuth2', 'RBAC'] },
+    { label: 'AI / LLM', icon: 'ai', items: ['Claude (AWS Bedrock)', 'Prompt Engineering', 'LLM Tool Use'] },
+    { label: 'Databases, Messaging & Caching', icon: 'database', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'Supabase', 'Kafka', 'Redis'] },
+    {
+      label: 'Cloud & DevOps',
+      icon: 'cloud',
+      items: ['AWS EC2', 'AWS S3', 'AWS RDS', 'AWS SNS', 'AWS Bedrock', 'Firebase', 'Docker', 'CI/CD', 'GitHub Actions', 'Git', 'Maven', 'CodeMagic'],
+    },
+    { label: 'Mobile & Frontend', icon: 'phone', items: ['Flutter', 'Hive', 'React.js', 'Next.js', 'Tailwind CSS', 'HTML', 'CSS'] },
+    { label: 'Security & Tools', icon: 'shield', items: ['JWT', 'OAuth2', 'RBAC', 'Row-Level Security', 'Jira', 'Swagger/OpenAPI'] },
     {
       label: 'Concepts',
       icon: 'brain',
-      items: ['System Design', 'Design Patterns', 'SOLID', 'Concurrency', 'Multithreading', 'Data Structures', 'Algorithms', 'OOP', 'Agile / Scrum'],
+      items: ['Data Structures', 'Algorithms', 'OOP', 'System Design', 'Design Patterns', 'SOLID', 'Concurrency', 'Multithreading'],
     },
   ] satisfies SkillGroup[],
 
   projects: [
+    {
+      id: 'job-radar',
+      title: 'Job Radar',
+      subtitle: 'Automated job scanner & application tracker',
+      blurb: 'Watches company career portals every morning, emails me new matching roles, and tracks every application.',
+      bullets: [
+        'Python scanner running as a daily GitHub Actions job that checks career portals on 7 ATS platforms (Workday, Greenhouse, Lever and more), auto-detecting each site’s ATS.',
+        '0–100 match-scoring engine ranking jobs by role, seniority, experience, location and keywords, with de-duplicated storage and a daily email digest of new matches.',
+        'React + TypeScript kanban tracker on Supabase (PostgreSQL) with row-level security and authentication; the scanner is covered by 150+ automated tests.',
+      ],
+      tech: ['Python', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'GitHub Actions'],
+      kind: 'this-site',
+      tint: '#f6c9c4',
+      emoji: '📡',
+      links: {},
+    },
     {
       id: 'ecommerce',
       title: 'E-Commerce Platform',
       subtitle: 'Secure microservices backend',
       blurb: 'Scalable, secure RESTful microservices with JWT/OAuth2 auth and Kafka-driven async order processing.',
       bullets: [
-        'Layered Spring Boot microservices with JWT / OAuth2 authentication and authorization.',
-        'Kafka for asynchronous order & event processing, which kept it responsive under concurrent load.',
-        'Secure email-based password recovery and role-based access control.',
+        'Built secure Spring Boot REST microservices with JWT / OAuth2 authentication and RBAC.',
+        'Integrated Kafka for asynchronous order processing, improving responsiveness under concurrent load.',
       ],
       tech: ['Spring Boot', 'MySQL', 'JWT', 'Kafka', 'OAuth2', 'Microservices'],
       kind: 'personal',
       tint: '#f6d9c4',
       emoji: '🛒',
-      links: {},
-    },
-    {
-      id: 'memory-bank',
-      title: 'Memory Bank',
-      subtitle: 'Full-stack social platform',
-      blurb: 'A social media platform with Google OAuth2 sign-in, posts, likes, comments and fast search.',
-      bullets: [
-        'Full-stack app with secure Google OAuth2 authentication, posts, likes and comments.',
-        'Role-based access control and optimized advanced search for performance at scale.',
-      ],
-      tech: ['React', 'Node.js', 'Express', 'MongoDB', 'OAuth2'],
-      kind: 'personal',
-      tint: '#d9d4f6',
-      emoji: '📸',
       links: {},
     },
     {
@@ -285,22 +290,6 @@ export const profile = {
       kind: 'work',
       tint: '#f7e8a4',
       emoji: '📱',
-      links: {},
-    },
-    {
-      id: 'job-radar',
-      title: 'Job Radar',
-      subtitle: 'The tracker behind this site',
-      blurb: 'Watches company career portals every morning, emails me new matching roles, and tracks every application.',
-      bullets: [
-        'Python scanner for Greenhouse, Lever, Ashby, Workday, SmartRecruiters and custom pages.',
-        'Runs daily on GitHub Actions, stores matches in Supabase, sends an email digest.',
-        'React dashboard with a kanban board for application status.',
-      ],
-      tech: ['Python', 'Supabase', 'GitHub Actions', 'React', 'Playwright'],
-      kind: 'this-site',
-      tint: '#f6c9c4',
-      emoji: '📡',
       links: {},
     },
   ] satisfies Project[],

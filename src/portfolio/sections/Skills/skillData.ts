@@ -1,4 +1,4 @@
-import { Brain, Cloud, Code2, Database, LayoutTemplate, Server, ShieldCheck, Smartphone, Wrench, Zap, type LucideIcon } from 'lucide-react';
+import { Bot, Brain, Cloud, Code2, Database, LayoutTemplate, Server, ShieldCheck, Smartphone, Wrench, Zap, type LucideIcon } from 'lucide-react';
 import { profile, type SkillGroup } from '@/data/profile';
 
 export const GROUP_ICONS: Record<SkillGroup['icon'], LucideIcon> = {
@@ -12,6 +12,7 @@ export const GROUP_ICONS: Record<SkillGroup['icon'], LucideIcon> = {
   wrench: Wrench,
   shield: ShieldCheck,
   brain: Brain,
+  ai: Bot,
 };
 
 /** Chalk palette used to color-code categories (cycles when there are more groups than colors). */
@@ -40,7 +41,9 @@ export const coreRank = (name: string) => CORE.findIndex((c) => name === c || na
 /** Labels that are too long to read well on the sphere. */
 const SPHERE_LABEL: Record<string, string> = {
   'Event-Driven Architecture': 'Event-Driven',
-  'Agile / Scrum': 'Agile',
+  'Claude (AWS Bedrock)': 'Claude',
+  'Row-Level Security': 'RLS',
+  'Swagger/OpenAPI': 'OpenAPI',
 };
 
 export const allSkills: SkillItem[] = groups.flatMap((g, gi) =>

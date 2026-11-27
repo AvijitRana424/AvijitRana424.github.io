@@ -38,6 +38,7 @@ const ALIASES: Record<string, string[]> = {
   'Event-Driven Architecture': ['event-driven'],
   OOP: ['object-oriented'],
   'Data Structures': ['data structure'],
+  'Claude (AWS Bedrock)': ['Claude', 'Bedrock'],
 };
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
